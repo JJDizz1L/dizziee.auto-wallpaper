@@ -23,8 +23,12 @@ BarWidget {
 
   // BarWidget does not derive implicit size from children; forward the
   // button's size so a live, clickable slot is created.
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  // Omarchy 4.5/4.6+: vertical bars (left/right). WidgetButton is
+  // orientation-aware via bar.vertical/barSize, so pin the cross-axis to
+  // root.barSize and honor root.fixedEdge growth semantics from the base.
+  readonly property string edgeHint: root.fixedEdge
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
+  implicitHeight: root.vertical ? button.implicitHeight : root.barSize
 
   function open() {
     if (!opened) {
